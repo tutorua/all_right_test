@@ -66,3 +66,10 @@ npm run typecheck
 ```
 
 The UI project uses `UI_BASE_URL` (default `https://www.saucedemo.com/`). The API test cases are documented in [docs/api_test_cases.md](docs/api_test_cases.md).
+
+## Latest API test results
+
+The latest `npm run test:api` run completed with **1 passed and 7 failed**. The booking lifecycle test passed. Four malformed booking requests returned HTTP `500` instead of the expected `4xx`; three invalid type/date requests returned HTTP `200` instead of the expected `4xx`.
+
+- [API-001: Invalid booking shapes return HTTP 500](docs/errors/api/API-001-booking-invalid-shapes-return-500.md)
+- [API-002: Booking endpoint accepts invalid payloads](docs/errors/api/API-002-booking-accepts-invalid-payloads.md)
