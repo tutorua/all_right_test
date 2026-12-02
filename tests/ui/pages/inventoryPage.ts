@@ -1,25 +1,44 @@
 import { Locator, Page } from '@playwright/test';
 
 export default class InventoryPage {
-    readonly page: Page;
-    readonly hamburgerMenu: Locator;
-    readonly pageHeader: Locator;
-    readonly cartIcon: Locator;
-    readonly sortDropdown: Locator;
-    readonly products: Locator;
+  readonly page: Page;
+  readonly pageHeader: Locator;
+  readonly cartIcon: Locator;
+  readonly sortDropdown: Locator;
+  readonly products: Locator;
 
-    CSS_hamburgerMenu = '#react-burger-menu-btn';
-    CSS_pageHeader = 'div.app_logo';
-    CSS_cartIcon = 'a.shopping_cart_link';
-    CSS_sortDropdown = 'select.product_sort_container';
-    CSS_products = '.inventory_item';
+  constructor(page: Page) {
+    this.page = page;
+    this.pageHeader = page.getByText('Products', { exact: true });
+    this.cartIcon = page.locator('a.shopping_cart_link');
+    this.sortDropdown = page.locator('select.product_sort_container');
+    this.products = page.locator('.inventory_item');
+  }
 
-    constructor(page: Page) {
-        this.page = page;
-        this.hamburgerMenu = page.locator(this.CSS_hamburgerMenu);
-        this.pageHeader = page.locator(this.CSS_pageHeader);
-        this.cartIcon = page.locator(this.CSS_cartIcon);
-        this.sortDropdown = page.locator(this.CSS_sortDropdown);
-        this.products = page.locator(this.CSS_products);
-    }
+  async sortBy(value: 'az' | 'za' | 'lohi' | 'hilo'): Promise<void> {
+    await this.sortDropdown.selectOption(value);
+  }
+
+  async productNames(): Promise<string[]> {
+    return this.products.locator('.inventory_item_name').allTextContents();
+  }
+
+  async productPrices(): Promise<number[]> {
+    const priceTexts = await this.products.locator('.inventory_item_price').allTextContents();
+    return priceTexts.map((price) => Number(price.replace('$', '')));
+  }
+
+  async addProductToCart(productName: string): Promise<void> {
+    const product = this.products.filter({ has: this.page.getByText(productName, { exact: true }) });
+    await product.getByRole('button', { name: 'Add to cart' }).click();
+  }
+
+  async removeProductFromInventory(productName: string): Promise<void> {
+    const product = this.products.filter({ has: this.page.getByText(productName, { exact: true }) });
+    await product.getByRole('button', { name: 'Remove' }).click();
+  }
+
+  async openCart(): Promise<void> {
+    await this.cartIcon.click();
+  }
 }
