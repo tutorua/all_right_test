@@ -1,0 +1,21 @@
+# Implementation plan and progress
+
+## Goal
+
+Create a reusable UI and API test framework using Playwright, TypeScript, and Allure reporting.
+
+## Adopted decisions
+
+- Keep UI and API tests in separate Playwright projects so each suite can run independently; include conventional E2E specs under `tests/e2e/` in the UI project.
+- Use environment variables for service URLs and the health endpoint; the repository contains no application whose routes can be assumed.
+- Include small smoke-test examples: UI root-page response/title and API health response status.
+- Use `allure-playwright` as the Playwright reporter and `allure-commandline` to generate/open HTML reports.
+- Keep generated test and report output out of version control.
+
+## Actions and phases
+
+1. **Repository inspection — complete.** Confirmed the repository had no application code, package manifest, or existing tests.
+2. **Framework setup — complete.** Added npm scripts, TypeScript configuration, Playwright projects/configuration, and UI/API smoke tests.
+3. **Documentation — complete.** Documented setup, configuration, commands, the session transcript, and the decisions here.
+4. **Validation — complete.** `npm run typecheck` passed and Playwright test discovery confirmed the UI, API, and tagged E2E tests. Added `dotenv` after resolving the missing-module error. End-to-end execution against services was not run; npm reported 11 dependency audit findings during installation.
+5. **Git publish — in progress.** Reviewed and staged the project files for a commit to `main`; `.env` remains excluded by `.gitignore`.
