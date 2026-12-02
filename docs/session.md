@@ -28,3 +28,13 @@
 ## Assistant
 
 > I’ll review the pending project changes and configured Git remote, then commit and push the work if the repository state is consistent.
+
+> Pre-push checks exposed errors in the current UI test and screenshot helper, so the suite cannot run yet. I’m correcting those call signatures and the stale config import before creating a commit.
+
+> The staged changes are ready, but Git’s whitespace check blocked the commit on trailing spaces in existing helper files and the transcript. I’m cleaning those formatting issues, then I’ll retry the commit and push.
+
+> The framework commit is now on `origin/main`. I’m recording the completed publish and final validation in the requested project notes, then I’ll push that documentation update as well.
+
+## Assistant — result
+
+> Pushed the Playwright framework to `origin/main` as commit `af21a6c`. Type checking passed, and Playwright discovered four tests. The `.env` file was excluded.
